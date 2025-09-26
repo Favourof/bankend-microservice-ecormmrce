@@ -62,7 +62,7 @@ It demonstrates how to break down a monolithic checkout process into microservic
 
 ```bash
 # Clone the repo
-git clone <your-backend-repo-url>
+git clone https://github.com/Favourof/bankend-microservice-ecormmrce.git
 cd cart-service
 
 # Install dependencies
@@ -76,3 +76,56 @@ JWT_SECRET=yudrdvy6ygfe468378rt3rwdvscfdt3fcedriscudsjdcsatdcfjsvdsjfjvcjcvoqwjd
 # Run the service
 npm run dev
 ```
+
+### API Gateway Setup
+
+cd api-gateway
+npm install
+
+# .env file
+
+PORT=4000
+CART_SERVICE_URL=http://localhost:4001
+FAKESTORE_API_URL=https://fakestoreapi.com
+FRONTEND_URL=http://localhost:3000
+
+# Run
+
+npm run dev
+
+## API Endpoints
+
+#Auth
+
+| Method | Endpoint                       | Description                         |
+| ------ | ------------------------------ | ----------------------------------- |
+| `POST` | `/api/auth/register`           | Register a new user                 |
+| `POST` | `/api/auth/login`              | Login and get JWT token             |
+| `GET`  | `/api/auth/onAuthStateChanged` | Get logged-in user (requires token) |
+
+## Frontend (Next.js)
+
+# Clone frontend repo
+
+git clone https://github.com/Favourof/frontend-microservice-ecormmrce.git
+cd ecommerce-frontend
+
+# Install deps
+
+npm install
+
+# .env.local
+
+NEXT_PUBLIC_API_URL=http://localhost:4000
+
+# Run frontend
+
+npm run dev
+
+## Flow
+
+/products → fetch product list from /api/products (proxied to FakeStore API).
+
+"Add to Cart" → calls /api/cart/add-to-cart (requires login).
+
+/cart → protected route, fetches cart items via /api/cart/get-cart/:userId.
